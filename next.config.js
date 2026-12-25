@@ -1,8 +1,11 @@
-// "npm run build" writes a plain static website into the out/ folder.
-const preview = process.env.NEXT_PUBLIC_PREVIEW === '1';
+const preview = process.env.NEXT_PUBLIC_PREVIEW === "1";
 
-module.exports = {
-  output: 'export',
-  trailingSlash: !preview,
-  ...(preview ? { assetPrefix: '.' } : {}),
+/** @type {import('next').NextConfig} */
+const nextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: { unoptimized: true },
+  ...(preview ? { assetPrefix: "." } : {}),
 };
+
+module.exports = nextConfig;

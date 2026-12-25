@@ -3,8 +3,10 @@ module.exports = {
   siteUrl:
     process.env.SITE_URL || "https://www.naeemhealthcarediagnosticcentre.com",
   generateRobotsTxt: true,
-  generateIndexSitemap: false, // Generates sitemap.xml directly instead of sitemap-0.xml
-  exclude: ["/api/*"],
+  generateIndexSitemap: false,
+  trailingSlash: true,
+  outDir: "./out", // Ensures files are written into the exported static folder
+  exclude: ["/api/*", "/404"],
   robotsTxtOptions: {
     policies: [
       {

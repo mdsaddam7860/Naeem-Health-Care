@@ -20,6 +20,7 @@ export default function App({ Component, pageProps }) {
 
   // Block Vercel preview/development deployments from Google indexing
   const isPreview =
+    process.env.NEXT_PUBLIC_PREVIEW === "1" ||
     process.env.VERCEL_ENV === "preview" ||
     process.env.VERCEL_ENV === "development";
 
