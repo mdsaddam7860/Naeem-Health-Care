@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MessageCircle, Phone, Mail } from "lucide-react";
+import { MapPin, Phone, MessageCircle, Mail, Clock } from "lucide-react";
 import Layout from "../components/Layout";
 import WaForm from "../components/WaForm";
 import { Btn, PageHead, Tel, Wa } from "../components/ui";
