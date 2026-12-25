@@ -13,6 +13,93 @@ const pages = [
   ["contact", "Contact"],
 ];
 
+// 1. Define schema outside the component
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": ["MedicalBusiness", "MedicalClinic"],
+  "@id": "https://www.naeemhealthcarediagnosticcentre.com/#organization",
+  name: "Naeem Health Care Diagnostic Centre",
+  alternateName: "N.H.C",
+  url: "https://www.naeemhealthcarediagnosticcentre.com/",
+  telephone: "+91-6204003105",
+  image: "https://www.naeemhealthcarediagnosticcentre.com/assets/emblem.png",
+  description:
+    "Naeem Health Care Diagnostic Centre (N.H.C) is an authorised diagnostic centre with an in-house pathology lab in Phulwari Sharif, Patna. We offer blood tests, ECG, health checkup packages, home sample collection, and trained male/female nursing care at home within 10 km.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "Chouraha Road, Kasab Tola More",
+    addressLocality: "Phulwari Sharif",
+    addressRegion: "Bihar",
+    postalCode: "801505",
+    addressCountry: "IN",
+  },
+  areaServed: {
+    "@type": "GeoCircle",
+    geoMidpoint: {
+      "@type": "GeoCoordinates",
+      latitude: 25.5941,
+      longitude: 85.1376,
+    },
+    geoRadius: "10000",
+  },
+  openingHoursSpecification: [
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+      ],
+      opens: "07:00",
+      closes: "20:00",
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: "Sunday",
+      opens: "07:00",
+      closes: "12:00",
+    },
+  ],
+  medicalSpecialty: "Pathology",
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Diagnostic & Home Healthcare Services",
+    itemListElement: [
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Blood Tests & Pathology Lab",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Home Sample Collection",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "Home Nursing Care",
+        },
+      },
+      {
+        "@type": "Offer",
+        itemOffered: {
+          "@type": "Service",
+          name: "ECG & Health Checkup Packages",
+        },
+      },
+    ],
+  },
+};
+
 export default function Layout({ page, title, description, children }) {
   const [open, setOpen] = useState(false);
   useEffect(() => {
@@ -28,6 +115,14 @@ export default function Layout({ page, title, description, children }) {
         <meta name="description" content={description} />
         <link rel="icon" href={asset("assets/emblem.png")} />
         <link rel="stylesheet" href={asset("css/style.css")} />
+
+        {/* Local Business SEO Schema */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(localBusinessSchema),
+          }}
+        />
       </Head>
       <a className="skip" href="#main">
         Skip to content
