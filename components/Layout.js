@@ -1,6 +1,7 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
-import { MessageCircle, Phone, Mail } from "lucide-react";
+// components/Layout.js
+import { MessageCircle, Phone, Mail, Menu } from "lucide-react";
 import { A, Btn, Tel, Wa } from "./ui";
 import { site, asset, bookUrl } from "../data/site";
 
@@ -146,7 +147,7 @@ export default function Layout({ page, title, description, children }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="description" content={description} />
         <link rel="icon" href={asset("assets/emblem.png")} />
-        <link rel="stylesheet" href={asset("css/style.css")} />
+        {/* <link rel="stylesheet" href={asset("css/style.css")} /> */}
 
         {/* Local Business SEO Schema */}
         <script
