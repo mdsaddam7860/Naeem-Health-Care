@@ -4,6 +4,8 @@ export const site = {
   whatsappAlt: "7281914905",
   phone: "6204003105",
   email: "naeemhealthcarediagnostic@gmail.com",
+  instagram: "https://www.instagram.com/naeemhealthcarelab",
+  facebook: "https://www.facebook.com/naeemhealthcarelab/",
   office2: "Chouraha Road, Kasab Tola More, Phulwari Sharif, Patna – 801505",
   mapsUrl:
     "https://www.google.com/maps/place/NAEEM+HEALTH+CARE+DIAGNOSTIC+CENTRE/@25.5776201,85.0699461,17z/data=!3m1!4b1!4m6!3m5!1s0x39f2a944eec83631:0x929c8af324300e7f!8m2!3d25.5776201!4d85.072521!16s%2Fg%2F11zhf3vmwn?entry=ttu",

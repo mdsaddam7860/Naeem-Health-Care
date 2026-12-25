@@ -1,6 +1,6 @@
 import Head from "next/head";
 import { useEffect, useState } from "react";
-import { Menu, MessageCircle, Phone, Mail } from "lucide-react";
+import { MessageCircle, Phone, Mail, Instagram, Facebook } from "lucide-react";
 import { A, Btn, Tel, Wa } from "./ui";
 import { site, asset, bookUrl } from "../data/site";
 
@@ -214,7 +214,7 @@ export default function Layout({ page, title, description, children }) {
               <a
                 href={bookUrl}
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 aria-label="WhatsApp"
               >
                 <MessageCircle className="ic" />
@@ -224,6 +224,24 @@ export default function Layout({ page, title, description, children }) {
               </a>
               <a href={`mailto:${site.email}`} aria-label="Email">
                 <Mail className="ic" />
+              </a>
+              <a
+                href={
+                  site.instagram || "https://www.instagram.com/your_username"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <Instagram className="ic" />
+              </a>
+              <a
+                href={site.facebook || "https://www.facebook.com/your_page"}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <Facebook className="ic" />
               </a>
             </p>
           </div>
